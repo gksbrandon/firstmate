@@ -1,0 +1,12 @@
+base run 1: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+base run 2: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+base run 3: not ok - re-arm stayed live instead of surfacing durable wakes and the still-open remote decision
+base run 4: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+base run 5: not ok - re-arm stayed live instead of surfacing durable wakes and the still-open remote decision
+base run 6: not ok - re-arm stayed live instead of surfacing durable wakes and the still-open remote decision
+target run 1: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+target run 2: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+target run 3: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+target run 4: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+target run 5: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime
+target run 6: ok - watch-arm: re-arm surfaces every queued wake and an open remote decision after downtime

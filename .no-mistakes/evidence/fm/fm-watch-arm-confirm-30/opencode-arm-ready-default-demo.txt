@@ -1,0 +1,21 @@
+## base OpenCode plugin: successor arm needs 15s to confirm, FM_OPENCODE_ARM_READY_TIMEOUT_MS unset
+arm processes launched: 3 (1 = the wake cycle, the rest are successors)
+successor SIGTERMs by the plugin: 2
+successors that reached 'watcher: started': 0
+wake prompt delivered after 24.6s:
+  | ⁣FIRSTMATE_OP: v1 watcher: WATCHER FIRED - drain queued wakes with bin/fm-wake-drain.sh and handle the reported wake. Watcher continuity is plugin-owned.
+  | 
+  | signal: synthetic wake
+  | 
+  | watcher: FAILED - OpenCode could not verify a ready successor watcher (timeout)
+  | watcher: FAILED - OpenCode could not restore watcher continuity after 1 retries
+
+## target OpenCode plugin: successor arm needs 15s to confirm, FM_OPENCODE_ARM_READY_TIMEOUT_MS unset
+arm processes launched: 2 (1 = the wake cycle, the rest are successors)
+successor SIGTERMs by the plugin: 0
+successors that reached 'watcher: started': 1
+wake prompt delivered after 15.7s:
+  | ⁣FIRSTMATE_OP: v1 watcher: WATCHER FIRED - drain queued wakes with bin/fm-wake-drain.sh and handle the reported wake. Watcher continuity is plugin-owned.
+  | 
+  | signal: synthetic wake
+

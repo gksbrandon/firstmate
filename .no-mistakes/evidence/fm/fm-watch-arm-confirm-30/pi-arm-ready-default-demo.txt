@@ -1,0 +1,21 @@
+## base Pi extension: successor arm needs 15s to confirm, FM_PI_ARM_READY_TIMEOUT_MS unset
+arm processes launched: 3 (1 = the wake cycle, the rest are successors)
+successor SIGTERMs by the extension: 2
+successors that reached 'watcher: started': 0
+wake message delivered after 24.8s:
+  | ⁣FIRSTMATE_OP: v1 watcher: FIRSTMATE WATCHER WAKE: signal: synthetic wake
+  | 
+  | watcher: FAILED - Pi extension could not verify a ready successor watcher
+  | watcher: FAILED - Pi extension could not restore watcher continuity after 1 retries
+  | 
+  | Run bin/fm-wake-drain.sh first and handle the queued wake. Watcher continuity is extension-owned.
+
+## target Pi extension: successor arm needs 15s to confirm, FM_PI_ARM_READY_TIMEOUT_MS unset
+arm processes launched: 2 (1 = the wake cycle, the rest are successors)
+successor SIGTERMs by the extension: 0
+successors that reached 'watcher: started': 1
+wake message delivered after 16.0s:
+  | ⁣FIRSTMATE_OP: v1 watcher: FIRSTMATE WATCHER WAKE: signal: synthetic wake
+  | 
+  | Run bin/fm-wake-drain.sh first and handle the queued wake. Watcher continuity is extension-owned.
+

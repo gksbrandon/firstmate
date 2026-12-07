@@ -1,0 +1,21 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const t0 = Date.now();
+const mod = await import(pathToFileURL(process.env.PLUGIN).href);
+let prompt = "";
+let promptAt = 0;
+const client = { session: { promptAsync: async (r) => { prompt += r.body.parts[0].text; promptAt = Date.now(); } } };
+const hooks = await mod.FmPrimaryWatchArm({ client, directory: process.env.WORKTREE, worktree: process.env.WORKTREE });
+writeFileSync(`${process.env.FM_HOME}/state/.lock`, `${process.pid}\n`);
+await hooks.event({ event: { type: "session.idle", properties: { sessionID: "demo" } } });
+for (let i = 0; i < 900 && !prompt; i += 1) await new Promise((r) => setTimeout(r, 100));
+
+const rows = readFileSync(process.env.FM_ARM_LOG, "utf8").trim().split("\n");
+const events = existsSync(`${process.env.FM_ARM_LOG}.events`) ? readFileSync(`${process.env.FM_ARM_LOG}.events`, "utf8").trim().split("\n") : [];
+console.log(`arm processes launched: ${rows.length} (1 = the wake cycle, the rest are successors)`);
+console.log(`successor SIGTERMs by the plugin: ${events.filter((e) => e.startsWith("sigterm")).length}`);
+console.log(`successors that reached 'watcher: started': ${events.filter((e) => e.startsWith("started")).length}`);
+console.log(`wake prompt delivered after ${((promptAt - t0) / 1000).toFixed(1)}s:`);
+console.log(prompt.split("\n").map((l) => `  | ${l}`).join("\n"));
+await new Promise((r) => setTimeout(r, 300));
+process.exit(0);

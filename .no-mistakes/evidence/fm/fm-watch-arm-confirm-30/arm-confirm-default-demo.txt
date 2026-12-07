@@ -1,0 +1,18 @@
+## base: watcher cold start takes 15s, FM_ARM_CONFIRM_TIMEOUT unset, OSTYPE=darwin25.5.0
+after 11.5s arm printed: watcher: FAILED - no live watcher with a fresh beacon
+
+## target: watcher cold start takes 15s, FM_ARM_CONFIRM_TIMEOUT unset, OSTYPE=darwin25.5.0
+after 16.4s arm printed: watcher: started pid=50909 (beacon fresh)
+
+## base: watcher never finishes starting, FM_ARM_CONFIRM_TIMEOUT unset, OSTYPE=darwin25.5.0
+after 10.6s arm exited rc=1 printing: watcher: FAILED - no live watcher with a fresh beacon
+Terminated: 15             ( exec -a fm-demo-coldstart-sleep sleep "${FM_DEMO_COLD_START_DELAY:-0}" )
+
+## target: watcher never finishes starting, FM_ARM_CONFIRM_TIMEOUT unset, OSTYPE=darwin25.5.0
+after 30.9s arm exited rc=1 printing: watcher: FAILED - no live watcher with a fresh beacon
+Terminated: 15             ( exec -a fm-demo-coldstart-sleep sleep "${FM_DEMO_COLD_START_DELAY:-0}" )
+
+## target: watcher never finishes starting, FM_ARM_CONFIRM_TIMEOUT 5, OSTYPE=darwin25.5.0
+after 6.0s arm exited rc=1 printing: watcher: FAILED - no live watcher with a fresh beacon
+Terminated: 15             ( exec -a fm-demo-coldstart-sleep sleep "${FM_DEMO_COLD_START_DELAY:-0}" )
+
