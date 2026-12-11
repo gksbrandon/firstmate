@@ -8,7 +8,8 @@
 # one code revision cannot drift silently. Different local and remote revisions
 # fail closed as documented by that owner. FM_CONFIG_INHERIT_LIVE=1 marks a live
 # convergence push into an already-running home and skips session-scoped items,
-# exactly as the local propagation path does.
+# exactly as the local propagation path does. A symlinked config source is
+# followed and its resolved bytes snapshotted, as local propagation does.
 set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -70,8 +71,15 @@ while IFS= read -r rel; do
     data/*) source="$DATA/${rel#data/}" ;;
   esac
   if [ -e "$source" ] || [ -L "$source" ]; then
-    [ -f "$source" ] && [ ! -L "$source" ] || die "inherited source is unsafe: $source"
-    [ "$(file_link_count "$source")" = 1 ] || die "inherited source is hardlinked: $source"
+    [ -f "$source" ] || die "inherited source is unsafe: $source"
+    if [ -L "$source" ]; then
+      # Matches local propagation, which follows symlinked config but not these.
+      case "$rel" in
+        data/*|"config/$FM_STARTUP_MEMORY_BUDGET_FILE") die "inherited source is unsafe: $source" ;;
+      esac
+    else
+      [ "$(file_link_count "$source")" = 1 ] || die "inherited source is hardlinked: $source"
+    fi
     if [ "$rel" = data/captain-shared.md ]; then
       shared_captain_header_valid "$source" || die "shared captain preferences have no valid primary-authoritative header"
     fi

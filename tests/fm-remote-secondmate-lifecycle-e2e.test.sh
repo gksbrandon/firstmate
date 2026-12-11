@@ -701,7 +701,20 @@ pass "mixed local and remote routes validate without migration"
 
 # Launch on the remote home's own configured backend. Parent metadata records
 # host placement separately from that backend and arms the reply source.
-printf 'pi\n' > "$PARENT/config/crew-harness"
+mkdir -p "$TMP_ROOT/dotfiles"
+rm -f "$PARENT/config/crew-harness"
+ln -s "$TMP_ROOT/dotfiles/missing-crew-harness" "$PARENT/config/crew-harness"
+if remote_env "$ROOT/bin/fm-spawn.sh" ios --secondmate > "$TMP_ROOT/spawn-dangling-source.out" 2>&1; then
+  fail "remote spawn launched with a dangling inherited source symlink"
+fi
+assert_grep "inherited source is unsafe: $PARENT/config/crew-harness" "$TMP_ROOT/spawn-dangling-source.out" \
+  "dangling inherited source refusal did not name the source"
+assert_absent "$PARENT/state/ios.meta" "dangling inherited source published launch metadata"
+pass "remote inheritance refuses a dangling primary source symlink"
+
+rm -f "$PARENT/config/crew-harness"
+printf 'pi\n' > "$TMP_ROOT/dotfiles/crew-harness"
+ln -s "$TMP_ROOT/dotfiles/crew-harness" "$PARENT/config/crew-harness"
 launches_before_inherit=0
 [ ! -f "$HERDR_LOG" ] || launches_before_inherit=$(grep -c '^tab create' "$HERDR_LOG" || true)
 if FM_FAKE_SSH_MODE=inherit-partial remote_env "$ROOT/bin/fm-spawn.sh" ios --secondmate \
@@ -731,6 +744,10 @@ publish_healthy_watcher_identity "$PARENT/state" "$PARENT" "$ROOT/bin/fm-watch.s
 # without the rendered-output fallback a tmux endpoint needs.
 [ "$(remote_env "$ROOT/bin/fm-on.sh" ios fm-remote-secondmate-control.sh observe ios)" = idle ] \
   || fail "remote endpoint delivery observation did not execute on its own host"
+[ -f "$REMOTE_HOME/config/crew-harness" ] && [ ! -L "$REMOTE_HOME/config/crew-harness" ] \
+  || fail "symlinked primary source did not arrive as a regular remote file"
+cmp -s "$TMP_ROOT/dotfiles/crew-harness" "$REMOTE_HOME/config/crew-harness" \
+  || fail "symlinked primary source did not carry its target bytes"
 pass "remote spawn launches on the remote-local backend and records a host-qualified route"
 
 remote_route_meta="$REMOTE_HOME/state/parent-route/ios.meta"
